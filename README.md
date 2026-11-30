@@ -73,3 +73,52 @@ in private repositories.
 
 This repository provides a public-facing engineering
 and product portfolio.
+
+## Tenant Workspace
+
+![Tenant dashboard](screenshots/tenant-laptop.png)
+
+The tenant workspace brings together rental information,
+lease details, maintenance requests and payment previews.
+
+## Mobile Experience
+
+| Landlord | Tenant |
+|---|---|
+| ![Landlord mobile](screenshots/landlord-iphone.png) | ![Tenant mobile](screenshots/tenant-iphone.png) |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Landlords] --> D[React Frontend]
+    B[Tenants] --> D
+    C[Property Managers] --> D
+    D --> E[Nginx]
+    E --> F[Spring Boot REST API]
+    F --> G[PostgreSQL]
+    F --> H[Redis]
+    F --> I[Communication Services]
+```
+
+## Engineering Validation
+
+| Qualification Area | Status |
+|---|---|
+| Public page rendering | Passed |
+| Browser authentication | Passed |
+| Dashboard route protection | Passed |
+| API authentication enforcement | Passed |
+| Responsive layout tests | Passed |
+| Frontend regression suite | 25 of 26 passed |
+| Homepage accessibility | Contrast improvements outstanding |
+
+Testing was performed in an isolated qualification environment.
+
+## Development Roadmap
+
+- Complete payment provider integration.
+- Expand automated regression testing.
+- Resolve remaining accessibility findings.
+- Prepare controlled pilot deployment.
+- Expand operational monitoring.
