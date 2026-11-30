@@ -51,8 +51,8 @@ property analytics and management workflows.
 
 ## Project Status
 
-The application is under active development and engineering
-qualification.
+The redesigned application is deployed at https://etpayrent.com.
+Development and pilot preparation remain ongoing.
 
 Payment processing remains under development.
 Demonstration financial figures do not represent actual
@@ -101,24 +101,68 @@ flowchart TD
     F --> I[Communication Services]
 ```
 
-## Engineering Validation
+## Engineering Qualification
 
-| Qualification Area | Status |
-|---|---|
-| Public page rendering | Passed |
-| Browser authentication | Passed |
-| Dashboard route protection | Passed |
-| API authentication enforcement | Passed |
-| Responsive layout tests | Passed |
-| Frontend regression suite | 25 of 26 passed |
-| Homepage accessibility | Contrast improvements outstanding |
+Validated on November 29, 2026.
 
-Testing was performed in an isolated qualification environment.
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Java backend tests | 154 | 0 |
+| Postman API assertions | 42 | 0 |
+| Authenticated integration | 43 | 0 |
+| Authenticated browser tests | 5 | 0 |
+| Frontend smoke tests | 17 | 0 |
+| Accessibility tests | 4 | 0 |
+| **Total checks and assertions** | **265** | **0** |
 
-## Development Roadmap
+## Performance Benchmark
 
-- Complete payment provider integration.
-- Expand automated regression testing.
-- Resolve remaining accessibility findings.
-- Prepare controlled pilot deployment.
-- Expand operational monitoring.
+Authenticated property retrieval using 100 synthetic
+landlords, 500 properties and 5,000 rental units.
+
+| Workers | Requests | Requests/sec | p95 Latency |
+|---:|---:|---:|---:|
+| 1 | 200 | 62.72 | 28.09 ms |
+| 5 | 500 | 134.69 | 80.44 ms |
+| 10 | 1000 | 151.27 | 106.11 ms |
+| 25 | 1500 | 161.51 | 285.57 ms |
+| 50 | 2000 | 165.04 | 558.22 ms |
+| 100 | 3000 | 178.83 | 1035.62 ms |
+
+### Results
+
+- 8,200 validated API responses.
+- Zero unexpected responses.
+- Zero detected property ownership mismatches.
+- Peak throughput of 178.83 requests per second.
+- The 50-worker stage met the one-second p95 target.
+- The 100-worker stage exceeded the latency target.
+
+This isolated benchmark does not establish guaranteed
+production capacity.
+
+## Production Deployment
+
+Deployed November 29, 2026.
+
+**Live website:** https://etpayrent.com
+
+- Versioned Docker release images.
+- Production database recovery rehearsal.
+- Verified database and upload backups.
+- Legacy application preservation.
+- Redis-backed authentication infrastructure.
+- Production demonstration-mode safeguards.
+- Post-deployment HTTP and API verification.
+
+## Remaining Engineering Work
+
+- Payment provider integration.
+- Production security hardening.
+- Communication delivery verification.
+- Document authorization validation.
+- Operational monitoring and pilot onboarding.
+
+Payment processing is not currently enabled.
+Qualification results do not constitute an external
+security audit.
